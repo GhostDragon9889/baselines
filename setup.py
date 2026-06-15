@@ -27,10 +27,12 @@ for group_name in extras:
 extras['all'] = all_deps
 
 setup(name='baselines',
+      python_requires='>=3.10',
       packages=[package for package in find_packages()
                 if package.startswith('baselines')],
       install_requires=[
           'gymnasium>=1.0',
+          'gym>=0.26.2',
           'numpy>=1.26',
           'scipy>=1.12',
           'torch',

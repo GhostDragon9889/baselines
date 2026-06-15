@@ -2,10 +2,17 @@ import sys
 import re
 import multiprocessing
 import os.path as osp
-import gym
+try:
+    import gymnasium as gym
+except ImportError:  # pragma: no cover - legacy environment fallback
+    import gym
 from collections import defaultdict
-import tensorflow as tf
 import numpy as np
+
+try:
+    import tensorflow as tf
+except ImportError:  # TensorFlow is only required by legacy algorithms.
+    tf = None
 
 from baselines.common.vec_env import VecFrameStack, VecNormalize, VecEnv
 from baselines.common.vec_env.vec_video_recorder import VecVideoRecorder
@@ -30,9 +37,24 @@ except ImportError:
     roboschool = None
 
 _game_envs = defaultdict(set)
-for env in gym.envs.registry.all():
+
+
+def _iter_registry_specs():
+    registry = gym.envs.registry
+    return registry.values() if hasattr(registry, 'values') else registry.all()
+
+
+def _entry_point_module(entry_point):
+    if entry_point is None:
+        return 'custom'
+    if not isinstance(entry_point, str):
+        entry_point = getattr(entry_point, '__module__', str(entry_point))
+    return entry_point.split(':')[0].split('.')[-1]
+
+
+for env in _iter_registry_specs():
     # TODO: solve this with regexes
-    env_type = env.entry_point.split(':')[0].split('.')[-1]
+    env_type = _entry_point_module(env.entry_point)
     _game_envs[env_type].add(env.id)
 
 # reading benchmark names directly from retro requires
@@ -56,6 +78,12 @@ def train(args, extra_args):
 
     total_timesteps = int(args.num_timesteps)
     seed = args.seed
+
+    if args.alg == 'torch_dqn':
+        from baselines.torch_dqn.dqn import DQNConfig, train as train_torch_dqn
+
+        config = DQNConfig(env_id=env_id, total_steps=total_timesteps, seed=seed or 0, **extra_args)
+        return train_torch_dqn(config), None
 
     learn = get_learn_function(args.alg)
     alg_kwargs = get_learn_function_defaults(args.alg, env_type)
@@ -103,6 +131,8 @@ def build_env(args):
             env = VecFrameStack(env, frame_stack_size)
 
     else:
+        if tf is None:
+            raise ImportError('TensorFlow is required for legacy baselines algorithms; use --alg=torch_dqn for the PyTorch path.')
         config = tf.ConfigProto(allow_soft_placement=True,
                                intra_op_parallelism_threads=1,
                                inter_op_parallelism_threads=1)
@@ -125,8 +155,8 @@ def get_env_type(args):
         return args.env_type, env_id
 
     # Re-parse the gym registry, since we could have new envs since last time.
-    for env in gym.envs.registry.all():
-        env_type = env.entry_point.split(':')[0].split('.')[-1]
+    for env in _iter_registry_specs():
+        env_type = _entry_point_module(env.entry_point)
         _game_envs[env_type].add(env.id)  # This is a set so add is idempotent
 
     if env_id in _game_envs.keys():
@@ -214,6 +244,9 @@ def main(args):
         configure_logger(args.log_path, format_strs=[])
 
     model, env = train(args, extra_args)
+
+    if env is None:
+        return model
 
     if args.save_path is not None and rank == 0:
         save_path = osp.expanduser(args.save_path)
