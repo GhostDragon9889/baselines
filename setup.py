@@ -1,4 +1,3 @@
-import re
 from setuptools import setup, find_packages
 import sys
 
@@ -31,30 +30,19 @@ setup(name='baselines',
       packages=[package for package in find_packages()
                 if package.startswith('baselines')],
       install_requires=[
-          'gym>=0.15.4, <0.16.0',
-          'scipy',
-          'tqdm',
-          'joblib',
-          'cloudpickle',
-          'click',
-          'opencv-python'
+          'gymnasium>=1.0',
+          'numpy>=1.26',
+          'scipy>=1.12',
+          'torch',
+          'tqdm>=4.66',
+          'joblib>=1.4',
+          'cloudpickle>=3.0',
+          'click>=8.1',
+          'opencv-python>=4.9'
       ],
       extras_require=extras,
-      description='OpenAI baselines: high quality implementations of reinforcement learning algorithms',
+      description='OpenAI baselines: PyTorch/CUDA-ready reinforcement learning algorithms',
       author='OpenAI',
       url='https://github.com/openai/baselines',
       author_email='gym@openai.com',
-      version='0.1.6')
-
-
-# ensure there is some tensorflow build with version above 1.4
-import pkg_resources
-tf_pkg = None
-for tf_pkg_name in ['tensorflow', 'tensorflow-gpu', 'tf-nightly', 'tf-nightly-gpu']:
-    try:
-        tf_pkg = pkg_resources.get_distribution(tf_pkg_name)
-    except pkg_resources.DistributionNotFound:
-        pass
-assert tf_pkg is not None, 'TensorFlow needed, of version above 1.4'
-from distutils.version import LooseVersion
-assert LooseVersion(re.sub(r'-?rc\d+$', '', tf_pkg.version)) >= LooseVersion('1.4.0')
+      version='0.2.0')
