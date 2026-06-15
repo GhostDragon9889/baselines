@@ -2,7 +2,7 @@ import threading
 
 import numpy as np
 from mpi4py import MPI
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 
 from baselines.her.util import reshape_for_broadcasting
 

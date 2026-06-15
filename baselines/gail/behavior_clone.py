@@ -9,7 +9,7 @@ import gym
 import logging
 from tqdm import tqdm
 
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 
 from baselines.gail import mlp_policy
 from baselines import bench

@@ -10,7 +10,7 @@ import gym
 
 import matplotlib.pyplot as plt
 import numpy as np
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 
 from baselines.gail import run_mujoco
 from baselines.gail import mlp_policy

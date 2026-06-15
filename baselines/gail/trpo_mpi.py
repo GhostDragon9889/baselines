@@ -8,7 +8,7 @@ from contextlib import contextmanager
 from mpi4py import MPI
 from collections import deque
 
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 import numpy as np
 
 import baselines.common.tf_util as U

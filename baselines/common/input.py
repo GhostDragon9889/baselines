@@ -1,5 +1,5 @@
 import numpy as np
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 from gym.spaces import Discrete, Box, MultiDiscrete
 
 def observation_placeholder(ob_space, batch_size=None, name='Ob'):

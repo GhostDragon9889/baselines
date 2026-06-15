@@ -1,8 +1,8 @@
 from collections import OrderedDict
 
 import numpy as np
-import tensorflow as tf
-from tensorflow.contrib.staging import StagingArea
+from baselines.common.tf_compat import tf
+from baselines.common.tf_compat import StagingArea
 
 from baselines import logger
 from baselines.her.util import (

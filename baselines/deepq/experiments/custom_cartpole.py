@@ -1,8 +1,8 @@
 import gym
 import itertools
 import numpy as np
-import tensorflow as tf
-import tensorflow.contrib.layers as layers
+from baselines.common.tf_compat import tf
+from baselines.common import tf_layers as layers
 
 import baselines.common.tf_util as U
 

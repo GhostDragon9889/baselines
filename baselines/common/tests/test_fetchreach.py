@@ -5,7 +5,7 @@ from baselines.run import get_learn_function
 from baselines.common.tests.util import reward_per_episode_test
 from baselines.common.tests import mark_slow
 
-pytest.importorskip('mujoco_py')
+pytest.importorskip('mujoco')
 
 common_kwargs = dict(
     network='mlp',

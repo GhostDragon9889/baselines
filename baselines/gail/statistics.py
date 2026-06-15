@@ -2,7 +2,7 @@
 This code is highly based on https://github.com/carpedm20/deep-rl-tensorflow/blob/master/agents/statistic.py
 '''
 
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 import numpy as np
 
 import baselines.common.tf_util as U

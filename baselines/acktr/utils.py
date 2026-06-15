@@ -1,4 +1,4 @@
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 
 def dense(x, size, name, weight_init=None, bias_init=0, weight_loss_dict=None, reuse=None):
     with tf.variable_scope(name, reuse=reuse):

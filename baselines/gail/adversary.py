@@ -2,7 +2,7 @@
 Reference: https://github.com/openai/imitation
 I follow the architecture from the official repository
 '''
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 import numpy as np
 
 from baselines.common.mpi_running_mean_std import RunningMeanStd

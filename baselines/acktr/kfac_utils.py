@@ -1,4 +1,4 @@
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 
 def gmatmul(a, b, transpose_a=False, transpose_b=False, reduce_dim=None):
     assert reduce_dim is not None

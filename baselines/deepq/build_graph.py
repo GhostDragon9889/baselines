@@ -93,7 +93,7 @@ The functions in this file can are used to create the following functions:
     Q' is set to Q once every 10000 updates training steps.
 
 """
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 import baselines.common.tf_util as U
 
 

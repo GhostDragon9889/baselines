@@ -1,6 +1,6 @@
 import time
 import functools
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 
 from baselines import logger
 

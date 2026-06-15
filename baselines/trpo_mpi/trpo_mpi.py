@@ -1,7 +1,8 @@
 from baselines.common import explained_variance, zipsame, dataset
 from baselines import logger
 import baselines.common.tf_util as U
-import tensorflow as tf, numpy as np
+from baselines.common.tf_compat import tf
+import numpy as np
 import time
 from baselines.common import colorize
 from collections import deque

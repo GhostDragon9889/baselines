@@ -1,7 +1,7 @@
 import os
 import tempfile
 
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 import zipfile
 import cloudpickle
 import numpy as np

@@ -3,7 +3,7 @@ from baselines/ppo1/mlp_policy.py and add simple modification
 (1) add reuse argument
 (2) cache the `stochastic` placeholder
 '''
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 import gym
 
 import baselines.common.tf_util as U

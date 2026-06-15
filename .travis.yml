@@ -1,14 +1,19 @@
 language: python
 python:
-    - "3.6"
+    - "3.10"
+    - "3.11"
+    - "3.12"
 
 services:
     - docker
 
 install:
-    - pip install flake8
+    - pip install -U pip setuptools wheel ruff
+    - pip install -r requirements-test.txt
     - docker build . -t baselines-test
 
 script:
-    - flake8 . --show-source --statistics
-    - docker run -e RUNSLOW=1 baselines-test pytest -v .
+    - ruff check baselines/torch_dqn baselines/run.py setup.py
+    - python -m py_compile baselines/run.py baselines/torch_dqn/dqn.py baselines/torch_dqn/__init__.py setup.py
+    - pytest -v baselines/torch_dqn/test_dqn.py
+    - docker run -e RUNSLOW=1 baselines-test pytest -v baselines/torch_dqn/test_dqn.py

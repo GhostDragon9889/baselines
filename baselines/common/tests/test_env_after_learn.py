@@ -1,6 +1,6 @@
 import pytest
 import gym
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 
 from baselines.common.vec_env.subproc_vec_env import SubprocVecEnv
 from baselines.run import get_learn_function
