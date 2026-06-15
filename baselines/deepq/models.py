@@ -1,5 +1,5 @@
-import tensorflow as tf
-import tensorflow.contrib.layers as layers
+from baselines.common.tf_compat import tf
+from baselines.common import tf_layers as layers
 
 
 def build_q_func(network, hiddens=[256], dueling=True, layer_norm=False, **network_kwargs):

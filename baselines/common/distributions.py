@@ -1,4 +1,4 @@
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 import numpy as np
 import baselines.common.tf_util as U
 from baselines.a2c.utils import fc

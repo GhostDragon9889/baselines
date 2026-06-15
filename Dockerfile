@@ -1,18 +1,28 @@
-FROM python:3.6
+FROM nvidia/cuda:12.9.1-cudnn-devel-ubuntu24.04
 
-RUN apt-get -y update && apt-get -y install ffmpeg
-# RUN apt-get -y update && apt-get -y install git wget python-dev python3-dev libopenmpi-dev python-pip zlib1g-dev cmake python-opencv
+ENV DEBIAN_FRONTEND=noninteractive \
+    CODE_DIR=/root/code \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONUNBUFFERED=1
 
-ENV CODE_DIR /root/code
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        python3 \
+        python3-dev \
+        python3-pip \
+        python3-venv \
+        ffmpeg \
+        cmake \
+        libopenmpi-dev \
+        zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY . $CODE_DIR/baselines
 WORKDIR $CODE_DIR/baselines
 
-# Clean up pycache and pyc files
-RUN rm -rf __pycache__ && \
-    find . -name "*.pyc" -delete && \
-    pip install 'tensorflow < 2' && \
-    pip install -e .[test]
+RUN rm -rf __pycache__ \
+    && find . -name "*.pyc" -delete \
+    && python3 -m pip install --break-system-packages -U pip setuptools wheel \
+    && python3 -m pip install --break-system-packages -r requirements-cu129.txt \
+    && python3 -m pip install --break-system-packages -e .[test]
 
-
-CMD /bin/bash
+CMD ["/bin/bash"]

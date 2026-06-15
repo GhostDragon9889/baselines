@@ -5,7 +5,7 @@ import importlib
 import inspect
 import functools
 
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 import numpy as np
 
 from baselines.common import tf_util as U

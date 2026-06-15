@@ -1,6 +1,6 @@
 from baselines.common.mpi_running_mean_std import RunningMeanStd
 import baselines.common.tf_util as U
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 import gym
 from baselines.common.distributions import make_pdtype
 

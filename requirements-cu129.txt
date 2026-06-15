@@ -1,0 +1,22 @@
+# CUDA 12.9 PyTorch nightly wheels. Stable PyTorch currently lists CUDA 12.8
+# as its newest stable pip wheel target; use this file when you specifically
+# need CUDA 12.9 runtime wheels.
+--pre
+--extra-index-url https://download.pytorch.org/whl/nightly/cu129
+
+torch
+torchvision
+torchaudio
+numpy>=1.26
+scipy>=1.12
+gymnasium[classic-control]>=1.0
+cloudpickle>=3.0
+click>=8.1
+tqdm>=4.66
+joblib>=1.4
+opencv-python>=4.9
+pytest>=8.0
+
+tensorflow>=2.16
+mujoco>=3.2
+gymnasium[mujoco]>=1.0

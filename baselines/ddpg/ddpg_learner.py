@@ -2,8 +2,8 @@ from copy import copy
 from functools import reduce
 
 import numpy as np
-import tensorflow as tf
-import tensorflow.contrib as tc
+from baselines.common.tf_compat import tf
+from baselines.common import tf_layers
 
 from baselines import logger
 from baselines.common.mpi_adam import MpiAdam
@@ -189,8 +189,8 @@ class DDPG(object):
             for var in critic_reg_vars:
                 logger.info('  regularizing: {}'.format(var.name))
             logger.info('  applying l2 regularization with {}'.format(self.critic_l2_reg))
-            critic_reg = tc.layers.apply_regularization(
-                tc.layers.l2_regularizer(self.critic_l2_reg),
+            critic_reg = tf_layers.apply_regularization(
+                tf_layers.l2_regularizer(self.critic_l2_reg),
                 weights_list=critic_reg_vars
             )
             self.critic_loss += critic_reg

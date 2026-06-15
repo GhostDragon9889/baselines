@@ -1,4 +1,4 @@
-**Status:** Maintenance (expect bug fixes and minor updates)
+**Status:** Modernized PyTorch/CUDA branch (legacy TensorFlow algorithms retained where present)
 
 <img src="data/logo.jpg" width=25% align="right" /> [![Build status](https://travis-ci.org/openai/baselines.svg?branch=master)](https://travis-ci.org/openai/baselines)
 
@@ -39,8 +39,16 @@ To activate a virtualenv:
 More thorough tutorial on virtualenvs and options can be found [here](https://virtualenv.pypa.io/en/stable/) 
 
 
-## Tensorflow versions
-The master branch supports Tensorflow from version 1.4 to 1.14. For Tensorflow 2.0 support, please use tf2 branch.
+## PyTorch and CUDA 12.9
+This branch adds a modern PyTorch path for new algorithm work and CUDA acceleration. The official stable PyTorch installer currently exposes CUDA 12.8 as the newest stable wheel target, so `requirements-cu129.txt` uses the PyTorch nightly CUDA 12.9 wheel index for environments that explicitly require CUDA 12.9.
+
+Install the CUDA 12.9 PyTorch dependency set with:
+```bash
+pip install -r requirements-cu129.txt
+pip install -e .[test]
+```
+
+The legacy TensorFlow graph algorithms now run through `tensorflow.compat.v1` so they can be installed with current TensorFlow 2.x packages while preserving the original session/placeholder semantics. New algorithm code should still use the PyTorch modules under `baselines/torch_dqn`.
 
 ## Installation
 - Clone the repo and cd into it:
@@ -48,16 +56,10 @@ The master branch supports Tensorflow from version 1.4 to 1.14. For Tensorflow 2
     git clone https://github.com/openai/baselines.git
     cd baselines
     ```
-- If you don't have TensorFlow installed already, install your favourite flavor of TensorFlow. In most cases, you may use
-    ```bash 
-    pip install tensorflow-gpu==1.14 # if you have a CUDA-compatible gpu and proper drivers
-    ```
-    or 
+- Install the CUDA 12.9 PyTorch dependency set:
     ```bash
-    pip install tensorflow==1.14
+    pip install -r requirements-cu129.txt
     ```
-    to install Tensorflow 1.14, which is the latest version of Tensorflow supported by the master branch. Refer to [TensorFlow installation guide](https://www.tensorflow.org/install/)
-    for more details. 
 
 - Install baselines package
     ```bash
@@ -65,7 +67,11 @@ The master branch supports Tensorflow from version 1.4 to 1.14. For Tensorflow 2
     ```
 
 ### MuJoCo
-Some of the baselines examples use [MuJoCo](http://www.mujoco.org) (multi-joint dynamics in contact) physics simulator, which is proprietary and requires binaries and a license (temporary 30-day license can be obtained from [www.mujoco.org](http://www.mujoco.org)). Instructions on setting up MuJoCo can be found [here](https://github.com/openai/mujoco-py)
+MuJoCo support targets the modern `mujoco` Python package together with Gymnasium MuJoCo environments. Install it with the project requirements or directly with:
+```bash
+pip install "mujoco>=3.2" "gymnasium[mujoco]>=1.0"
+```
+The older `mujoco_py` path is no longer required for new environments, though compatibility helpers remain for scripts that still run in an old mujoco_py-based setup.
 
 ## Testing the installation
 All unit tests in baselines can be run using pytest runner:
@@ -75,9 +81,14 @@ pytest
 ```
 
 ## Training models
-Most of the algorithms in baselines repo are used as follows:
+Most legacy algorithms in baselines repo are used as follows:
 ```bash
 python -m baselines.run --alg=<name of the algorithm> --env=<environment_id> [additional arguments]
+```
+
+The PyTorch DQN baseline can be trained directly:
+```bash
+python -m baselines.torch_dqn.dqn --env CartPole-v1 --total-steps 20000 --device cuda
 ```
 ### Example 1. PPO with MuJoCo Humanoid
 For instance, to train a fully-connected network controlling MuJoCo humanoid using PPO2 for 20M timesteps

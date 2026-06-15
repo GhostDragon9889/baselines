@@ -1,4 +1,4 @@
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 import functools
 
 from baselines.common.tf_util import get_session, save_variables, load_variables

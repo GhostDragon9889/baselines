@@ -1,6 +1,6 @@
 import os
 import numpy as np
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 from collections import deque
 
 def sample(logits):

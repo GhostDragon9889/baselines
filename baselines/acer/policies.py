@@ -1,5 +1,5 @@
 import numpy as np
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 from baselines.common.policies import nature_cnn
 from baselines.a2c.utils import fc, batch_to_seq, seq_to_batch, lstm, sample
 

@@ -1,4 +1,4 @@
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 from baselines.her.util import store_args, nn
 
 

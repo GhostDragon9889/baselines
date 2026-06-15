@@ -1,5 +1,5 @@
 import numpy as np
-import tensorflow as tf  # pylint: ignore-module
+from baselines.common.tf_compat import tf  # pylint: ignore-module
 import copy
 import os
 import functools

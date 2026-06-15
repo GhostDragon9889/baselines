@@ -1,7 +1,7 @@
 import os.path as osp
 import time
 import functools
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 from baselines import logger
 
 from baselines.common import set_global_seeds, explained_variance

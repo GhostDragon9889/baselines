@@ -1,4 +1,4 @@
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 from baselines.common.models import get_network_builder
 
 

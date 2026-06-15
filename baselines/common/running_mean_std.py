@@ -1,4 +1,4 @@
-import tensorflow as tf
+from baselines.common.tf_compat import tf
 import numpy as np
 from baselines.common.tf_util import get_session
 

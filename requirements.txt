@@ -1,0 +1,15 @@
+# Modern default runtime dependencies for this PyTorch/CUDA-ready branch.
+gymnasium[classic-control]>=1.0
+gym>=0.26.2
+numpy>=1.26
+scipy>=1.12
+torch
+tqdm>=4.66
+joblib>=1.4
+cloudpickle>=3.0
+click>=8.1
+opencv-python>=4.9
+
+tensorflow>=2.16
+mujoco>=3.2
+gymnasium[mujoco]>=1.0
