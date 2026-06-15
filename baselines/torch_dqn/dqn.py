@@ -7,6 +7,15 @@ It provides a compact, modern baseline that can run on CPU or CUDA devices.
 
 from __future__ import annotations
 
+import os
+
+# Optimizer construction in recent PyTorch releases can import torch._dynamo,
+# which probes Triton. Some CPU-only or Python 3.12 environments have a broken
+# Triton extension that segfaults during that probe. The DQN baseline does not
+# use torch.compile, so disable the compile stack before importing torch.
+os.environ.setdefault("TORCH_COMPILE_DISABLE", "1")
+os.environ.setdefault("TORCHDYNAMO_DISABLE", "1")
+
 import argparse
 import random
 from collections import deque

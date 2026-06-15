@@ -28,15 +28,41 @@ except ImportError:
 
 try:
     import pybullet_envs
-except ImportError:
+except Exception:  # Optional env packages may fail if their native deps are absent.
     pybullet_envs = None
 
 try:
     import roboschool
-except ImportError:
+except Exception:  # Optional env packages may fail if their native deps are absent.
     roboschool = None
 
 _game_envs = defaultdict(set)
+
+_ATARI_ENV_PATTERNS = (
+    re.compile(r'.*NoFrameskip-v\d+$'),
+    re.compile(r'.*Deterministic-v\d+$'),
+    re.compile(r'.*-ram(?:NoFrameskip|Deterministic)?-v\d+$'),
+    re.compile(r'ALE/.+-v\d+$'),
+)
+_MUJOCO_ENV_PATTERN = re.compile(
+    r'.*(?:Ant|HalfCheetah|Hopper|Humanoid|HumanoidStandup|Inverted|Pusher|Reacher|Swimmer|Walker2d)-v\d+$'
+)
+
+
+def _infer_env_type_from_id(env_id):
+    """Best-effort type inference for optional env families.
+
+    Modern Gym/Gymnasium installations do not always register optional Atari or
+    MuJoCo environments until their extras (for example ale-py or mujoco) are
+    installed. Inferring these well-known IDs lets the runner choose the right
+    wrappers and then surface the actionable dependency error from gym.make.
+    """
+    if any(pattern.match(env_id) for pattern in _ATARI_ENV_PATTERNS):
+        return 'atari'
+    if _MUJOCO_ENV_PATTERN.match(env_id):
+        return 'mujoco'
+    return None
+
 
 
 def _iter_registry_specs():
@@ -170,7 +196,13 @@ def get_env_type(args):
                 break
         if ':' in env_id:
             env_type = re.sub(r':.*', '', env_id)
-        assert env_type is not None, 'env_id {} is not recognized in env types'.format(env_id, _game_envs.keys())
+        if env_type is None:
+            env_type = _infer_env_type_from_id(env_id)
+        assert env_type is not None, (
+            'env_id {} is not recognized in env types. If this is an optional '
+            'Gym/Gymnasium environment, install the matching extra package or '
+            'pass --env_type explicitly. Known env types: {}'
+        ).format(env_id, sorted(_game_envs.keys()))
 
     return env_type, env_id
 
